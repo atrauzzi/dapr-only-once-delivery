@@ -5,7 +5,7 @@
         <ImplicitUsings>enable</ImplicitUsings>
         <Nullable>enable</Nullable>
         <IsAspireSharedProject>true</IsAspireSharedProject>
-        <RootNamespace>dapr-outbox-pattern.ServiceDefaults</RootNamespace>
+        <RootNamespace>ServiceDefaults</RootNamespace>
     </PropertyGroup>
 
     <ItemGroup>

@@ -2,6 +2,7 @@ using Contracts;
 using Dapr.Client;
 using Dapr.Messaging.PublishSubscribe.Extensions;
 using Microsoft.AspNetCore.Mvc;
+using ServiceDefaults;
 using JsonOptions = Contracts.JsonOptions;
 
 var builder = WebApplication.CreateBuilder(args);

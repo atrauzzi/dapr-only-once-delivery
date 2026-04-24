@@ -1,6 +1,7 @@
 using Contracts;
 using Dapr.Messaging.PublishSubscribe.Extensions;
 using Heartbeat;
+using ServiceDefaults;
 
 var builder = WebApplication.CreateBuilder(args);
 

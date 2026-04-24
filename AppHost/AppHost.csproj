@@ -6,7 +6,7 @@
         <ImplicitUsings>enable</ImplicitUsings>
         <Nullable>enable</Nullable>
         <UserSecretsId>3d754c6e-a119-4a5a-893f-abf751507d6e</UserSecretsId>
-        <RootNamespace>dapr-outbox-pattern.AppHost</RootNamespace>
+        <RootNamespace>AppHost</RootNamespace>
     </PropertyGroup>
 
     <ItemGroup>
