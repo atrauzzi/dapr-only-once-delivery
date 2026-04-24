@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/Common/">
+    <Project Path="Contracts/Contracts.csproj" />
+    <Project Path="ServiceDefaults\ServiceDefaults.csproj" />
+  </Folder>
+  <Folder Name="/Development/">
+    <Project Path="AppHost\AppHost.csproj" />
+  </Folder>
+  <Project Path="Consumer/Consumer.csproj" />
+  <Project Path="Heartbeat\Heartbeat.csproj" />
+  <Project Path="Processor/Processor.csproj" />
+</Solution>

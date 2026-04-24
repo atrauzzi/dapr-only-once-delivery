@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 380" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#374151"/>
+    </marker>
+  </defs>
+
+  <text x="500" y="36" text-anchor="middle" font-size="20" font-weight="600" fill="#111827">dapr-only-once-delivery</text>
+  <text x="500" y="58" text-anchor="middle" font-size="13" fill="#6b7280">Heartbeat → Processor → Consumer via Dapr pub/sub</text>
+
+  <text x="310" y="120" text-anchor="middle" font-size="11" fill="#6b7280">HeartbeatMessage { Id, Timestamp }</text>
+  <text x="690" y="120" text-anchor="middle" font-size="11" fill="#6b7280">BatchMessage { Hash, Events[] }</text>
+
+  <rect x="40" y="140" width="160" height="80" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="120" y="173" text-anchor="middle" font-size="16" font-weight="600" fill="#1e3a8a">Heartbeat</text>
+  <text x="120" y="196" text-anchor="middle" font-size="12" fill="#1e3a8a">publishes every 2s</text>
+
+  <rect x="240" y="155" width="140" height="50" rx="25" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="310" y="178" text-anchor="middle" font-size="13" font-weight="600" fill="#78350f">heartbeat</text>
+  <text x="310" y="194" text-anchor="middle" font-size="11" fill="#78350f">topic</text>
+
+  <rect x="420" y="140" width="160" height="80" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="500" y="170" text-anchor="middle" font-size="16" font-weight="600" fill="#1e3a8a">Processor</text>
+  <text x="500" y="190" text-anchor="middle" font-size="11" fill="#1e3a8a">bulk-subscribe,</text>
+  <text x="500" y="205" text-anchor="middle" font-size="11" fill="#1e3a8a">SHA-256(sorted ids)</text>
+
+  <rect x="620" y="155" width="140" height="50" rx="25" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="690" y="178" text-anchor="middle" font-size="13" font-weight="600" fill="#78350f">batches</text>
+  <text x="690" y="194" text-anchor="middle" font-size="11" fill="#78350f">topic</text>
+
+  <rect x="800" y="140" width="160" height="80" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="880" y="170" text-anchor="middle" font-size="16" font-weight="600" fill="#1e3a8a">Consumer</text>
+  <text x="880" y="190" text-anchor="middle" font-size="11" fill="#1e3a8a">dedupe on hash</text>
+  <text x="880" y="205" text-anchor="middle" font-size="11" fill="#1e3a8a">→ idempotent apply</text>
+
+  <line x1="200" y1="180" x2="238" y2="180" stroke="#374151" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="380" y1="180" x2="418" y2="180" stroke="#374151" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="580" y1="180" x2="618" y2="180" stroke="#374151" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="760" y1="180" x2="798" y2="180" stroke="#374151" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <text x="500" y="255" text-anchor="middle" font-size="11" fill="#6b7280">bulk ack returned only after the downstream publish to `batches` succeeds</text>
+  <path d="M 500 238 L 500 260" stroke="#9ca3af" stroke-width="1" stroke-dasharray="3 3" fill="none"/>
+
+  <rect x="40" y="300" width="920" height="50" rx="8" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="500" y="322" text-anchor="middle" font-size="12" font-weight="600" fill="#374151">Infrastructure</text>
+  <text x="500" y="340" text-anchor="middle" font-size="11" fill="#6b7280">Dapr sidecars · pub/sub: Kafka · state: Postgres · orchestrated by .NET Aspire</text>
+</svg>
