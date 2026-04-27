@@ -1,0 +1,26 @@
+version: 1
+common:
+  resourcesPath: ./AppHost/Resources/dapr
+  logLevel: debug
+apps:
+  - appID: heartbeat
+    appDirPath: ./Heartbeat/
+    appPort: 5255
+    command: ["dotnet", "run", "--no-launch-profile"]
+    env:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://localhost:5255
+  - appID: processor
+    appDirPath: ./Processor/
+    appPort: 5000
+    command: ["dotnet", "run", "--no-launch-profile"]
+    env:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://localhost:5000
+  - appID: consumer
+    appDirPath: ./Consumer/
+    appPort: 5129
+    command: ["dotnet", "run", "--no-launch-profile"]
+    env:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://localhost:5129
