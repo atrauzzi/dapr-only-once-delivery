@@ -47,7 +47,7 @@ The solution models a three-stage flow:
 2. **Processor** — bulk-subscribes to `heartbeat`, folds a batch of events into a `BatchMessage` stamped with a deterministic SHA-256 hash of the (sorted) event IDs, and re-publishes to the `batches` topic. The bulk ack is only returned after the batch is successfully published.
 3. **Consumer** — subscribes to `batches`, checks the hash against the Dapr state store, and skips on duplicates.
 
-The deterministic hash is the interesting bit: because it's derived from the sorted set of event IDs, a redelivered batch will produce the same hash, letting the consumer recognize and drop duplicates and achieve only-once-delivery without needing bespoke state of its own.
+The deterministic hash is the interesting bit: because it's derived from the sorted set of event IDs, a redelivered batch will produce the same hash, letting the consumer recognize and drop duplicates and achieve only-once-delivery.
 
 ## The interesting bits
 
